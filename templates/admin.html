@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Панель администратора</h2>
+<h3>Пользователи</h3>
+<ul>
+  {% for u in users %}
+    <li>{{ u.username }} — {{ u.email }}</li>
+  {% endfor %}
+</ul>
+<h3>Группы</h3>
+<ul>
+  {% for g in groups %}
+    <li>{{ g.name }} — владелец: {{ g.owner }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

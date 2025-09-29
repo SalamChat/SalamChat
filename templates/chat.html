@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="chat-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-head">Список</div>
+
+    <div class="section">
+      <div class="section-title">Группы</div>
+      <ul class="list" id="group-list">
+        {% for g in groups %}
+          <li class="list-item" onclick="openGroup('{{ g.name }}')"># {{ g.name }}</li>
+        {% endfor %}
+      </ul>
+      <div class="small-form">
+        <input id="new-group-name" placeholder="Новая группа">
+        <button onclick="createGroup()">Создать</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Пользователи</div>
+      <ul class="list" id="user-list">
+        {% for u in users %}
+          {% if u.username != username %}
+            <li class="list-item" onclick="openPrivate('{{ u.username }}')">{{ u.username }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      <div class="small-form">
+        <input id="user-to-add" placeholder="Имя пользователя">
+        <input id="group-to-add" placeholder="Группа">
+        <button onclick="addUserToGroup()">Добавить</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="chat-main">
+    <div class="chat-header">
+      <div id="room-name">
+        {% if room_type and target %}
+          {% if room_type == 'group' %}# {{ target }}{% else %}ЛС: {{ target }}{% endif %}
+        {% else %}
+          Выберите чат
+        {% endif %}
+      </div>
+      <div class="chat-actions">
+        <button id="callBtn">Аудио</button>
+        <button id="videoCallBtn">Видео</button>
+      </div>
+    </div>
+
+    <div id="messages" class="messages">
+      {% if history %}
+        {% for m in history %}
+          <div class="message {% if m.sender == username %}self{% else %}other{% endif %}">
+            <div class="msg-sender">{{ m.sender }}</div>
+            <div class="msg-text">[Зашифровано] (Нажми, чтобы расшифровать)</div>
+            <div class="msg-meta" data-cipher="{{ m.ciphertext }}" data-iv="{{ m.iv }}" data-enckeys='{{ m.enc_keys | tojson | safe }}' data-ts="{{ m.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}"></div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    <div class="composer">
+      <input id="msg-input" placeholder="Введите сообщение...">
+      <button onclick="sendMessage()">Отправить</button>
+    </div>
+
+    <div id="video-container" class="video-container">
+      <video id="localVideo" autoplay muted playsinline></video>
+      <div id="remoteVideos" class="remote-videos"></div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>window.MY_USERNAME = "{{ username }}";</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

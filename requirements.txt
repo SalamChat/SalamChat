@@ -1,0 +1,8 @@
+Flask
+Flask-SocketIO
+eventlet
+Flask-SQLAlchemy
+psycopg2-binary
+Werkzeug
+gunicorn
+python-dotenv

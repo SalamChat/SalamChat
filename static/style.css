@@ -1,0 +1,52 @@
+:root{
+  --bg1:#071428;
+  --bg2:#082a45;
+  --card: rgba(255,255,255,0.03);
+  --accent:#2EA3FF;
+  --muted: rgba(255,255,255,0.7);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, Arial, sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#eaf6ff;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(0,0,0,0.12)}
+.brand{font-weight:700;color:var(--accent)}
+.links a{color:var(--muted);margin-left:10px;text-decoration:none}
+.flash{max-width:1100px;margin:12px auto;padding:8px;text-align:center}
+.page{padding:12px}
+
+/* layout */
+.chat-wrapper{max-width:1200px;margin:18px auto;display:grid;grid-template-columns:320px 1fr;gap:12px}
+.sidebar{background:var(--card);padding:12px;border-radius:10px;display:flex;flex-direction:column;gap:10px;height:80vh;overflow:auto}
+.sidebar-head{font-weight:700;color:var(--accent);margin-bottom:6px}
+.section-title{font-size:14px;color:var(--muted);margin-bottom:6px}
+.list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.list-item{padding:8px;border-radius:6px;background:rgba(255,255,255,0.02);cursor:pointer}
+.list-item:hover{background:rgba(255,255,255,0.03)}
+.small-form input{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+.small-form button{width:100%;margin-top:6px;padding:8px;border-radius:6px;border:none;background:var(--accent);color:#012033;cursor:pointer}
+
+/* main chat */
+.chat-main{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:10px;display:flex;flex-direction:column;height:80vh}
+.chat-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.chat-actions button{margin-left:8px;padding:6px 10px;border-radius:6px;border:none;background:var(--accent);color:#012033;cursor:pointer}
+.messages{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;border-radius:8px;background:rgba(0,0,0,0.04)}
+.message{max-width:75%;padding:8px;border-radius:10px;background:rgba(255,255,255,0.02)}
+.message.self{align-self:flex-end;background:linear-gradient(90deg, rgba(46,163,255,0.12), rgba(46,163,255,0.22))}
+.message.other{align-self:flex-start}
+.msg-sender{font-weight:700;font-size:13px}
+.msg-text{margin-top:6px}
+.msg-time{font-size:11px;color:var(--muted);margin-top:6px;text-align:right}
+.composer{display:flex;gap:8px;margin-top:10px}
+.composer input{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+.composer button{padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:#012033;cursor:pointer}
+
+/* video area */
+.video-container{display:flex;gap:12px;margin-top:10px;align-items:flex-start}
+#localVideo{width:220px;height:140px;background:#000;border-radius:8px}
+.remote-videos video{width:220px;height:140px;border-radius:8px;margin-right:8px}
+
+/* auth */
+.auth-card{max-width:420px;margin:40px auto;padding:20px;background:rgba(255,255,255,0.02);border-radius:8px}
+.auth-card input{width:100%;padding:10px;margin:8px 0;border-radius:6px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+.btn{background:var(--accent);color:#012033;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+.muted{font-size:12px;color:var(--muted)}
+.center{text-align:center;margin-top:60px}

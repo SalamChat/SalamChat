@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="center">
+  <h1>Добро пожаловать в SalamChat</h1>
+  <p class="desc">Безопасный мессенджер с E2EE и видео.</p>
+  <a class="btn" href="{{ url_for('register') }}">Создать аккаунт</a>
+  <a class="btn" href="{{ url_for('login') }}">Войти</a>
+</div>
+{% endblock %}

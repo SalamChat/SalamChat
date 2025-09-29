@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+  <h2>Вход</h2>
+  <form method="post">
+    <input name="login" placeholder="Имя или Email" required>
+    <input name="password" type="password" placeholder="Пароль" required>
+    <button class="btn" type="submit">Войти</button>
+  </form>
+  <p>Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+  <p class="muted">Если вы регистрировались на другом устройстве — экспортируйте/импортируйте приватный ключ</p>
+</div>
+{% endblock %}

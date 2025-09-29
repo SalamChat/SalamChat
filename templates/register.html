@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-card">
+  <h2>Регистрация</h2>
+  <form id="regForm" method="post" action="{{ url_for('register') }}">
+    <input id="reg-username" name="username" placeholder="Имя пользователя" required>
+    <input id="reg-email" name="email" type="email" placeholder="Email" required>
+    <input id="reg-password" name="password" type="password" placeholder="Пароль" required>
+    <!-- hidden field for public key JWK -->
+    <input type="hidden" id="pubkey_jwk_field" name="pubkey_jwk">
+    <button class="btn" type="submit">Зарегистрироваться</button>
+  </form>
+  <p>Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a></p>
+  <p class="muted">При регистрации в браузере сгенерируются ключи E2EE — приватный ключ хранится в вашем браузере.</p>
+
+  <script>
+  // Generate ECDH keypair before submitting register form and put public key JWK to hidden field
+  (function(){
+    const form = document.getElementById('regForm');
+    form.addEventListener('submit', async function(ev){
+      ev.preventDefault();
+      // generate ECDH key pair (P-256)
+      const keyPair = await window.crypto.subtle.generateKey({name:"ECDH", namedCurve:"P-256"}, true, ["deriveKey","deriveBits"]);
+      // export public key as JWK
+      const pub = await window.crypto.subtle.exportKey("jwk", keyPair.publicKey);
+      // export private key as JWK and save to localStorage (WARNING: for demo only)
+      const priv = await window.crypto.subtle.exportKey("jwk", keyPair.privateKey);
+      localStorage.setItem("salamchat_privkey_jwk", JSON.stringify(priv));
+      document.getElementById('pubkey_jwk_field').value = JSON.stringify(pub);
+      form.submit();
+    });
+  })();
+  </script>
+</div>
+{% endblock %}
